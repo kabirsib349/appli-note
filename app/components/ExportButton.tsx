@@ -15,22 +15,44 @@ interface ExportButtonProps {
 export default function ExportButton({ title, description, createAt, hasPremiumAccess }: ExportButtonProps) {
     const handleExport = () => {
         if (!hasPremiumAccess) {
-            toast.error("L'export Markdown est réservé aux membres Premium.");
+            toast.error("L'export PDF est réservé aux membres Premium.");
             return;
         }
 
         const safeTitle = title || "Note sans titre";
-        const content = `# ${safeTitle}\n\n*Date: ${new Date(createAt).toLocaleDateString("fr-FR")}*\n\n${description || ""}`;
-        
-        const blob = new Blob([content], { type: "text/markdown" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `${safeTitle.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.md`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
+        const dateStr = new Date(createAt).toLocaleDateString("fr-FR");
+
+        const printWindow = window.open("", "_blank");
+        if (!printWindow) {
+            toast.error("Veuillez autoriser les fenêtres contextuelles (pop-ups) pour exporter.");
+            return;
+        }
+
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html lang="fr">
+            <head>
+                <meta charset="UTF-8">
+                <title>${safeTitle}</title>
+                <style>
+                    @media print {
+                        @page { margin: 2cm; }
+                    }
+                    body { font-family: Georgia, serif; max-width: 800px; margin: 0 auto; padding: 2rem; color: #111; }
+                    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+                    .meta { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
+                    .content { line-height: 1.7; }
+                </style>
+            </head>
+            <body>
+                <h1>${safeTitle}</h1>
+                <p class="meta">Date : ${dateStr}</p>
+                <div class="content">${description || ""}</div>
+                <script>window.onload = () => { window.print(); window.onafterprint = () => window.close(); }<\/script>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
     };
 
     if (!hasPremiumAccess) {
@@ -47,8 +69,7 @@ export default function ExportButton({ title, description, createAt, hasPremiumA
     return (
         <Button type="button" variant="outline" onClick={handleExport} className="bg-white hover:bg-gray-100 text-gray-800">
             <Download className="w-4 h-4 mr-2" />
-            Exporter en .md
+            Exporter en PDF
         </Button>
     );
 }
-
