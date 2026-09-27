@@ -8,11 +8,10 @@ import Link from "next/link";
 interface ExportButtonProps {
     title: string | null;
     description: string | null;
-    createAt: Date;
     hasPremiumAccess: boolean;
 }
 
-export default function ExportButton({ title, description, createAt, hasPremiumAccess }: ExportButtonProps) {
+export default function ExportButton({ title, description, hasPremiumAccess }: ExportButtonProps) {
     const handleExport = () => {
         if (!hasPremiumAccess) {
             toast.error("L'export PDF est réservé aux membres Premium.");
@@ -20,8 +19,6 @@ export default function ExportButton({ title, description, createAt, hasPremiumA
         }
 
         const safeTitle = title || "Note sans titre";
-        const dateStr = new Date(createAt).toLocaleDateString("fr-FR");
-
         const printWindow = window.open("", "_blank");
         if (!printWindow) {
             toast.error("Veuillez autoriser les fenêtres contextuelles (pop-ups) pour exporter.");
@@ -40,13 +37,11 @@ export default function ExportButton({ title, description, createAt, hasPremiumA
                     }
                     body { font-family: Georgia, serif; max-width: 800px; margin: 0 auto; padding: 2rem; color: #111; }
                     h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-                    .meta { color: #666; font-size: 0.9rem; margin-bottom: 2rem; }
                     .content { line-height: 1.7; }
                 </style>
             </head>
             <body>
                 <h1>${safeTitle}</h1>
-                <p class="meta">Date : ${dateStr}</p>
                 <div class="content">${description || ""}</div>
                 <script>window.onload = () => { window.print(); window.onafterprint = () => window.close(); }<\/script>
             </body>

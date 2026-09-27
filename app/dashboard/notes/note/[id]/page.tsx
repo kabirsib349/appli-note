@@ -57,8 +57,7 @@ export default async function PageNote({params}: UpdateParamProps){
                                 <ExportButton 
                                     title={note.title} 
                                     description={note.description} 
-                                    createAt={note.createAt} 
-                                    hasPremiumAccess={hasPremiumAccess} 
+                                    hasPremiumAccess={hasPremiumAccess}
                                 />
                             </>
                         )}

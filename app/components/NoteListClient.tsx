@@ -58,8 +58,6 @@ export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteL
         }
 
         const title = note.title || "Note sans titre";
-        const dateStr = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'full' }).format(new Date(note.createAt));
-        
         const printWindow = window.open('', '', 'width=800,height=900');
         if (!printWindow) {
             toast.error("Veuillez autoriser les fenêtres contextuelles (pop-ups) pour exporter.");
@@ -85,11 +83,6 @@ export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteL
                             padding-bottom: 10px; 
                             margin-top: 0;
                         }
-                        .date { 
-                            color: #6b7280; 
-                            font-size: 14px; 
-                            margin-bottom: 30px; 
-                        }
                         .content { 
                             line-height: 1.6; 
                         }
@@ -102,7 +95,6 @@ export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteL
                 </head>
                 <body>
                     <h1>${title}</h1>
-                    <div class="date">Écrit le ${dateStr}</div>
                     <div class="content">${note.description || "<em>Aucun contenu</em>"}</div>
                     
                     <script>
