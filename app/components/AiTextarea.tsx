@@ -11,10 +11,9 @@ import Placeholder from '@tiptap/extension-placeholder';
 
 interface AiTextareaProps {
     defaultValue?: string;
-    hasPremiumAccess: boolean;
 }
 
-export default function AiTextarea({ defaultValue = "", hasPremiumAccess }: AiTextareaProps) {
+export default function AiTextarea({ defaultValue = "" }: AiTextareaProps) {
     const [activeAction, setActiveAction] = useState<string | null>(null);
 
     const editor = useEditor({

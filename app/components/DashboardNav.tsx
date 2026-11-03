@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook,Settings,CreditCard } from "lucide-react"
+import { Notebook,Settings } from "lucide-react"
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -10,7 +10,6 @@ export default function DashboardNav(){
     const menuDashboard = [
         {name: "Notes", icon: Notebook, path: "/dashboard/notes"},
         {name: "Paramètres", icon: Settings, path: "/dashboard/settings"},
-        {name: "Paiement", icon: CreditCard, path: "/dashboard/payment"},
     ];
 
     return(

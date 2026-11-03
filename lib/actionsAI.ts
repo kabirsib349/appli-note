@@ -2,7 +2,6 @@
 
 import { callAI } from "./ai";
 import { getUser } from "./actionsUser";
-import { isPremiumOrAdmin } from "./permissions";
 
 type AIResponse = { error: string } | { data: string };
 

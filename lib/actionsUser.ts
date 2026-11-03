@@ -45,9 +45,6 @@ export const deleteUser = async()=>{
     if(!session || !session.user || !session.user.id){
         redirect("../");
     }
-     await prisma.subscription.deleteMany({
-        where: {userId: userId}
-    })
     await prisma.session.deleteMany({
         where: {userId: userId}
     })

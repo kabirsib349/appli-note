@@ -21,10 +21,9 @@ interface Note {
 
 interface NoteListClientProps {
     initialNotes: Note[];
-    hasPremiumAccess: boolean;
 }
 
-export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteListClientProps) {
+export default function NoteListClient({ initialNotes }: NoteListClientProps) {
     const [searchQuery, setSearchQuery] = useState("");
 
     // Filtrage côté client
@@ -52,11 +51,6 @@ export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteL
     };
 
     const handleExport = (note: Note) => {
-        if (!hasPremiumAccess) {
-            toast.error("Cette fonctionnalité est réservée aux utilisateurs Premium.");
-            return;
-        }
-
         const title = note.title || "Note sans titre";
         const printWindow = window.open('', '', 'width=800,height=900');
         if (!printWindow) {
@@ -152,11 +146,9 @@ export default function NoteListClient({ initialNotes, hasPremiumAccess }: NoteL
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                                 {/* Bouton Exporter */}
-                                {hasPremiumAccess && (
-                                    <Button type="button" variant="outline" size="icon" onClick={() => handleExport(item)} title="Exporter en PDF">
-                                        <Download className="w-4 h-4 text-gray-500" />
-                                    </Button>
-                                )}
+                                <Button type="button" variant="outline" size="icon" onClick={() => handleExport(item)} title="Exporter en PDF">
+                                    <Download className="w-4 h-4 text-gray-500" />
+                                </Button>
 
                                 {/* Bouton Épingler */}
                                 <Button 

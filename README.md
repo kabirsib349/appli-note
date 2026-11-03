@@ -1,6 +1,6 @@
-# Appli-Note (SaaS)
+# Appli-Note (k-note)
 
-Une application moderne de prise de notes avec un modèle économique SaaS, incluant une gestion d'abonnements Premium.
+Une application moderne et gratuite de prise de notes.
 
 **Démo en ligne :** [k-note.duckdns.org](https://k-note.duckdns.org)
 
@@ -13,7 +13,6 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 | [Next.js 16](https://nextjs.org/) | Framework fullstack (App Router) |
 | [NextAuth.js](https://next-auth.js.org/) | Authentification (OAuth & session) |
 | [Prisma](https://www.prisma.io/) + PostgreSQL | ORM & base de données |
-| [Stripe](https://stripe.com/) | Abonnements & Webhooks |
 | [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn/ui](https://ui.shadcn.com/) | Styling & composants UI |
 | [Tiptap](https://tiptap.dev/) | Éditeur de Texte Riche (WYSIWYG) |
 | [Lucide React](https://lucide.dev/) | Icones |
@@ -26,10 +25,8 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 - **Authentification Securisee** : Connexion et inscription via NextAuth.js (OAuth).
 - **Gestion des Notes** : Creation, modification, suppression et epinglage de notes.
 - **Éditeur de Texte Riche** : Mise en forme avancée du texte grâce à l'éditeur intégré (Tiptap).
-- **Exportation** : Export des notes au format PDF propre (natif) pour les utilisateurs Premium.
+- **Exportation** : Export des notes au format PDF propre (natif).
 - **Assistance IA** : Correction orthographique, restructuration intelligente et amelioration de style via l'API Gemini.
-- **Pass Premium** : Systeme d'abonnement mensuel via Stripe.
-- **Espace Client Stripe** : Gestion de l'abonnement et des factures via le portail client Stripe.
 - **Design Responsive** : Interface optimisee pour mobile, tablette et desktop.
 - **Mode Sombre/Clair** : Support complet du theme systeme.
 
@@ -57,43 +54,33 @@ Cree un fichier `.env` a la racine et remplis les cles suivantes :
 ```env
 # Base de donnees
 DATABASE_URL=
-DIRECT_URL=
 
 # NextAuth
 NEXTAUTH_SECRET=
 NEXTAUTH_URL=http://localhost:3000
-
-# Stripe
-STRIPE_API_KEY=
-STRIPE_WEBHOOK_SECRET=
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
+GOOGLE_ID=
+GOOGLE_SECRET=
+GITHUB_ID=
+GITHUB_SECRET=
 
 # Gemini (cle gratuite sur https://aistudio.google.com/apikey)
 GEMINI_API_KEY=
 GEMINI_PROXY_URL= # Optionnel : URL du proxy Cloudflare si l'API est bloquée dans ta région
 ```
 
-### 4. Initialiser la base de donnees
+### 4. Initialiser une base PostgreSQL vierge
 
 ```bash
 npx prisma generate
-npx prisma db push
+npx prisma migrate deploy
 ```
+
+La migration initiale crée les tables nécessaires à l'application. Elle est destinée à une base PostgreSQL neuve ; ne l'applique pas avant le basculement de la base de production.
 
 ### 5. Lancer le serveur de developpement
 
 ```bash
 npm run dev
-```
-
----
-
-## Configuration Stripe (Local)
-
-Pour tester les paiements en local, utilise le Stripe CLI pour rediriger les webhooks vers ton serveur local :
-
-```bash
-stripe listen --forward-to localhost:3000/api/webhook/stripe
 ```
 
 ---

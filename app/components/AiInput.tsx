@@ -5,15 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { correctText, improveStyleText } from "@/lib/actionsAI";
 import { toast } from "react-toastify";
-import { Sparkles, Check, Loader2, Lock } from "lucide-react";
-import Link from "next/link";
+import { Sparkles, Check, Loader2 } from "lucide-react";
 
 interface AiInputProps {
     defaultValue?: string;
-    hasPremiumAccess: boolean;
 }
 
-export default function AiInput({ defaultValue = "", hasPremiumAccess }: AiInputProps) {
+export default function AiInput({ defaultValue = "" }: AiInputProps) {
     const [text, setText] = useState(defaultValue);
     const [activeAction, setActiveAction] = useState<string | null>(null);
 

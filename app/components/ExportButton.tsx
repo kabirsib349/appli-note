@@ -1,23 +1,16 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Download, Lock } from "lucide-react";
+import { Download } from "lucide-react";
 import { toast } from "react-toastify";
-import Link from "next/link";
 
 interface ExportButtonProps {
     title: string | null;
     description: string | null;
-    hasPremiumAccess: boolean;
 }
 
-export default function ExportButton({ title, description, hasPremiumAccess }: ExportButtonProps) {
+export default function ExportButton({ title, description }: ExportButtonProps) {
     const handleExport = () => {
-        if (!hasPremiumAccess) {
-            toast.error("L'export PDF est réservé aux membres Premium.");
-            return;
-        }
-
         const safeTitle = title || "Note sans titre";
         const printWindow = window.open("", "_blank");
         if (!printWindow) {
@@ -49,17 +42,6 @@ export default function ExportButton({ title, description, hasPremiumAccess }: E
         `);
         printWindow.document.close();
     };
-
-    if (!hasPremiumAccess) {
-        return (
-            <Button type="button" variant="outline" className="bg-gray-100 text-gray-500" asChild>
-                <Link href="/dashboard/payment">
-                    <Lock className="w-4 h-4 mr-2" />
-                    Exporter (Premium)
-                </Link>
-            </Button>
-        );
-    }
 
     return (
         <Button type="button" variant="outline" onClick={handleExport} className="bg-white hover:bg-gray-100 text-gray-800">
