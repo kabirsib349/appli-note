@@ -1,4 +1,9 @@
-# Appli-Note (SaaS)
+# K-note — Application de prise de notes SaaS
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
 
 Une application moderne de prise de notes avec un modèle économique SaaS, incluant une gestion d'abonnements Premium.
 
@@ -15,22 +20,22 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 | [Stripe](https://stripe.com/) | Abonnements & Webhooks |
 | [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn/ui](https://ui.shadcn.com/) | Styling & composants UI |
 | [Tiptap](https://tiptap.dev/) | Éditeur de Texte Riche (WYSIWYG) |
-| [Lucide React](https://lucide.dev/) | Icones |
-| [Gemini API](https://aistudio.google.com/) (gemini-3.6-flash) | IA pour assistance a la redaction |
+| [Lucide React](https://lucide.dev/) | Icônes |
+| [Gemini API](https://aistudio.google.com/)  | IA pour assistance à la rédaction |
 
 ---
 
-## Fonctionnalites
+## Fonctionnalités
 
-- **Authentification Securisee** : Connexion et inscription via NextAuth.js (OAuth).
-- **Gestion des Notes** : Creation, modification, suppression et epinglage de notes.
+- **Authentification sécurisée** : Connexion et inscription via NextAuth.js (OAuth).
+- **Gestion des Notes** : Création, modification, suppression et épinglage de notes.
 - **Éditeur de Texte Riche** : Mise en forme avancée du texte grâce à l'éditeur intégré (Tiptap).
 - **Exportation** : Export des notes au format PDF propre (natif) pour les utilisateurs Premium.
-- **Assistance IA** : Correction orthographique, restructuration intelligente et amelioration de style via l'API Gemini.
-- **Pass Premium** : Systeme d'abonnement mensuel via Stripe.
+- **Assistance IA** : Correction orthographique, restructuration intelligente et amélioration de style via l'API Gemini.
+- **Pass Premium** : Système d'abonnement mensuel via Stripe.
 - **Espace Client Stripe** : Gestion de l'abonnement et des factures via le portail client Stripe.
-- **Design Responsive** : Interface optimisee pour mobile, tablette et desktop.
-- **Mode Sombre/Clair** : Support complet du theme systeme.
+- **Design Responsive** : Interface optimisée pour mobile, tablette et desktop.
+- **Mode Sombre/Clair** : Support complet du thème système.
 
 ---
 
@@ -43,7 +48,7 @@ git clone https://github.com/kabirsib349/appli-note.git
 cd appli-note
 ```
 
-### 2. Installer les dependances
+### 2. Installer les dépendances
 
 ```bash
 npm install
@@ -51,10 +56,10 @@ npm install
 
 ### 3. Configurer les variables d'environnement
 
-Cree un fichier `.env` a la racine et remplis les cles suivantes :
+Crée un fichier `.env` à la racine et remplis les clés suivantes :
 
 ```env
-# Base de donnees
+# Base de données
 DATABASE_URL=
 DIRECT_URL=
 
@@ -67,19 +72,18 @@ STRIPE_API_KEY=
 STRIPE_WEBHOOK_SECRET=
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=
 
-# Gemini (cle gratuite sur https://aistudio.google.com/apikey)
+# Gemini (clé gratuite sur https://aistudio.google.com/apikey)
 GEMINI_API_KEY=
-GEMINI_PROXY_URL= # Optionnel : URL du proxy Cloudflare si l'API est bloquée dans ta région
 ```
 
-### 4. Initialiser la base de donnees
+### 4. Initialiser la base de données
 
 ```bash
 npx prisma generate
 npx prisma db push
 ```
 
-### 5. Lancer le serveur de developpement
+### 5. Lancer l'application en local
 
 ```bash
 npm run dev
@@ -89,7 +93,7 @@ npm run dev
 
 ## Configuration Stripe (Local)
 
-Pour tester les paiements en local, utilise le Stripe CLI pour rediriger les webhooks vers ton serveur local :
+Pour tester les paiements en local, utilise le Stripe CLI pour rediriger les webhooks vers ton environnement local :
 
 ```bash
 stripe listen --forward-to localhost:3000/api/webhook/stripe
@@ -99,16 +103,16 @@ stripe listen --forward-to localhost:3000/api/webhook/stripe
 
 ## Configuration Gemini (IA)
 
-L'application utilise l'API gratuite de Google Gemini (gemini-2.5-flash) pour les fonctionnalites d'assistance a la redaction.
+L'application utilise l'API gratuite de Google Gemini  pour les fonctionnalites d'assistance à la rédaction.
 
-### Obtenir une cle API
+### Obtenir une clé API
 
 1. Aller sur [Google AI Studio](https://aistudio.google.com/apikey)
-2. Creer une cle API (gratuit, sans carte bancaire)
-3. Ajouter la cle dans le fichier `.env` : `GEMINI_API_KEY=ta_cle_ici`
+2. Créer une clé API (gratuit, sans carte bancaire)
+3. Ajouter la clé dans le fichier `.env` : `GEMINI_API_KEY=ta_cle_ici`
 
-### Fonctionnalites IA disponibles
+### Fonctionnalités IA disponibles
 
 - **Corriger** : corrige les fautes d'orthographe et de grammaire
 - **Restructurer** : organise le contenu visuellement (titres, listes)
-- **Ameliorer le style** : ameliore le vocabulaire et la fluidite
+- **Améliorer le style** : améliore le vocabulaire et la fluidité
