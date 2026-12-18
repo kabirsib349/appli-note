@@ -10,7 +10,25 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 
 ---
 
-## Stack Technique
+---
+
+## Fonctionnalités
+
+- **Authentification sécurisée** : Connexion et inscription via NextAuth.js (OAuth).
+- **Gestion des notes** : Création, modification, suppression et épinglage de notes.
+- **Éditeur de texte riche** : Mise en forme avancée du texte grâce à l'éditeur intégré (Tiptap).
+- **Exportation** : Export des notes au format PDF propre (natif) pour les utilisateurs Premium.
+- **Assistance IA** : Correction orthographique, restructuration intelligente et amélioration de style via l'API Gemini.
+- **Pass Premium** : Système d'abonnement mensuel via Stripe.
+- **Espace Client Stripe** : Gestion de l'abonnement et des factures via le portail client Stripe.
+- **Design responsive** : Interface optimisée pour mobile, tablette et desktop.
+- **Mode sombre/clair** : Support complet du thème système.
+
+---
+
+---
+
+## Stack technique
 
 | Technologie | Description |
 |---|---|
@@ -19,23 +37,11 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 | [Prisma](https://www.prisma.io/) + PostgreSQL | ORM & base de données |
 | [Stripe](https://stripe.com/) | Abonnements & Webhooks |
 | [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn/ui](https://ui.shadcn.com/) | Styling & composants UI |
-| [Tiptap](https://tiptap.dev/) | Éditeur de Texte Riche (WYSIWYG) |
+| [Tiptap](https://tiptap.dev/) | Éditeur de texte riche (WYSIWYG) |
 | [Lucide React](https://lucide.dev/) | Icônes |
 | [Gemini API](https://aistudio.google.com/)  | IA pour assistance à la rédaction |
 
 ---
-
-## Fonctionnalités
-
-- **Authentification sécurisée** : Connexion et inscription via NextAuth.js (OAuth).
-- **Gestion des Notes** : Création, modification, suppression et épinglage de notes.
-- **Éditeur de Texte Riche** : Mise en forme avancée du texte grâce à l'éditeur intégré (Tiptap).
-- **Exportation** : Export des notes au format PDF propre (natif) pour les utilisateurs Premium.
-- **Assistance IA** : Correction orthographique, restructuration intelligente et amélioration de style via l'API Gemini.
-- **Pass Premium** : Système d'abonnement mensuel via Stripe.
-- **Espace Client Stripe** : Gestion de l'abonnement et des factures via le portail client Stripe.
-- **Design Responsive** : Interface optimisée pour mobile, tablette et desktop.
-- **Mode Sombre/Clair** : Support complet du thème système.
 
 ---
 
@@ -56,7 +62,7 @@ npm install
 
 ### 3. Configurer les variables d'environnement
 
-Crée un fichier `.env` à la racine et remplis les clés suivantes :
+Créer un fichier `.env` à la racine et renseigner les clés suivantes :
 
 ```env
 # Base de données
@@ -91,9 +97,13 @@ npm run dev
 
 ---
 
-## Configuration Stripe (Local)
+---
 
-Pour tester les paiements en local, utilise le Stripe CLI pour rediriger les webhooks vers ton environnement local :
+## Notes
+
+### Configuration Stripe en local
+
+Pour tester les paiements en local, utiliser le Stripe CLI pour rediriger les webhooks vers l'environnement local :
 
 ```bash
 stripe listen --forward-to localhost:3000/api/webhook/stripe
@@ -101,18 +111,24 @@ stripe listen --forward-to localhost:3000/api/webhook/stripe
 
 ---
 
-## Configuration Gemini (IA)
+---
 
-L'application utilise l'API gratuite de Google Gemini  pour les fonctionnalites d'assistance à la rédaction.
+### Configuration Gemini (IA)
+
+L'application utilise l'API gratuite de Google Gemini  pour les fonctionnalités d'assistance à la rédaction.
 
 ### Obtenir une clé API
 
 1. Aller sur [Google AI Studio](https://aistudio.google.com/apikey)
 2. Créer une clé API (gratuit, sans carte bancaire)
-3. Ajouter la clé dans le fichier `.env` : `GEMINI_API_KEY=ta_cle_ici`
+3. Ajouter la clé dans le fichier `.env` : `GEMINI_API_KEY=cle_api_ici`
 
 ### Fonctionnalités IA disponibles
 
 - **Corriger** : corrige les fautes d'orthographe et de grammaire
 - **Restructurer** : organise le contenu visuellement (titres, listes)
 - **Améliorer le style** : améliore le vocabulaire et la fluidité
+
+### Scripts de maintenance
+
+Les scripts de vérification de la base locale se trouvent dans `scripts/` (`check-users.js`, `check-accounts.js`) et s'exécutent depuis la racine du projet.
