@@ -2,7 +2,6 @@
 
 Une application moderne de prise de notes avec un modèle économique SaaS, incluant une gestion d'abonnements Premium.
 
-**Démo en ligne :** [k-note.duckdns.org](https://k-note.duckdns.org)
 
 ---
 
@@ -40,7 +39,7 @@ Une application moderne de prise de notes avec un modèle économique SaaS, incl
 ### 1. Cloner le projet
 
 ```bash
-git clone https://github.com/ton-username/appli-note.git
+git clone https://github.com/kabirsib349/appli-note.git
 cd appli-note
 ```
 
